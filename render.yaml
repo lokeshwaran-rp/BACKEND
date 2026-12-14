@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: dependency-task-execution-backend
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION
+        value: "86400000"
+      - key: PORT
+        value: "8080"
