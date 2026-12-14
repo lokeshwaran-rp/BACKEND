@@ -1,0 +1,35 @@
+# Compiled class files and build output
+target/
+*.jar
+*.war
+*.ear
+*.class
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+application-local.yml
+application-local.properties
+application-prod.yml
+application-prod.properties
+
+# IDE & OS files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
+
+# Logs & temporary files
+logs/
+*.log
+tmp/
+temp/
