@@ -250,5 +250,9 @@ Open: `http://localhost:8080/swagger-ui/index.html`
 
 ## Links
 
-- **GitHub Repository**: https://github.com/lokeshwaran-rp/BACKEND
-- **Live Backend URL**: _Pending deployment verification_
+- **GitHub Repository (Backend)**: https://github.com/lokeshwaran-rp/BACKEND
+- **GitHub Repository (Frontend)**: https://github.com/lokeshwaran-rp/Frontend
+- **Live Backend URL**: https://dependency-task-execution-backend.onrender.com
+- **Live Health Check URL**: https://dependency-task-execution-backend.onrender.com/api/health
+- **Live Swagger UI**: https://dependency-task-execution-backend.onrender.com/swagger-ui/index.html
+- **Live Frontend URL**: https://fsd42-task-execution-frontend.vercel.app
