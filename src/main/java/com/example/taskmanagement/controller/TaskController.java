@@ -5,6 +5,7 @@ import com.example.taskmanagement.dto.CreateTaskRequest;
 import com.example.taskmanagement.dto.DependencyStatusResponse;
 import com.example.taskmanagement.dto.ExecutionStatusResponse;
 import com.example.taskmanagement.dto.TaskResponse;
+import com.example.taskmanagement.dto.UserResponse;
 import com.example.taskmanagement.security.UserPrincipal;
 import com.example.taskmanagement.service.TaskService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -60,6 +61,14 @@ public class TaskController {
             @AuthenticationPrincipal UserPrincipal principal) {
         List<TaskResponse> tasks = taskService.getTasksForExecutor(principal);
         return ResponseEntity.ok(ApiResponse.ok("Assigned tasks retrieved successfully", tasks));
+    }
+
+    @GetMapping("/executors")
+    @PreAuthorize("hasRole('CREATOR')")
+    @Operation(summary = "List registered EXECUTOR users for task assignment (CREATOR only)")
+    public ResponseEntity<ApiResponse<List<UserResponse>>> getExecutors() {
+        List<UserResponse> executors = taskService.getAvailableExecutors();
+        return ResponseEntity.ok(ApiResponse.ok("Executors retrieved successfully", executors));
     }
 
     @GetMapping("/{id}")

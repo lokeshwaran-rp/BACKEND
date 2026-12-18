@@ -4,6 +4,7 @@ import com.example.taskmanagement.dto.CreateTaskRequest;
 import com.example.taskmanagement.dto.DependencyStatusResponse;
 import com.example.taskmanagement.dto.ExecutionStatusResponse;
 import com.example.taskmanagement.dto.TaskResponse;
+import com.example.taskmanagement.dto.UserResponse;
 import com.example.taskmanagement.enums.Role;
 import com.example.taskmanagement.enums.TaskStatus;
 import com.example.taskmanagement.exception.BadRequestException;
@@ -83,6 +84,12 @@ public class TaskService {
     public List<TaskResponse> getTasksForExecutor(UserPrincipal executor) {
         List<Task> tasks = taskRepository.findByAssignedExecutorIdOrderByCreatedAtDesc(executor.getId());
         return mapTaskList(tasks);
+    }
+
+    public List<UserResponse> getAvailableExecutors() {
+        return userRepository.findByRoleOrderByNameAsc(Role.EXECUTOR).stream()
+                .map(user -> new UserPrincipal(user).toUserResponse())
+                .toList();
     }
 
     public TaskResponse getTaskById(String taskId, UserPrincipal currentUser) {

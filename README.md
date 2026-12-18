@@ -146,6 +146,7 @@ src/main/java/com/example/taskmanagement/
 ### Task Management & Execution
 - `POST /api/tasks` *(`CREATOR`)* — Create a task with optional dependency.
 - `GET /api/tasks` *(`CREATOR`)* — List tasks created by the current creator.
+- `GET /api/tasks/executors` *(`CREATOR`)* — List registered `EXECUTOR` users for task assignment.
 - `GET /api/tasks/my-tasks` *(`EXECUTOR`)* — List tasks assigned to the current executor.
 - `GET /api/tasks/{id}` *(`CREATOR` or assigned `EXECUTOR`)* — Get task details.
 - `GET /api/tasks/{id}/dependency-status` *(`CREATOR` or assigned `EXECUTOR`)* — Get dependency completion & eligibility status.
